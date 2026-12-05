@@ -163,6 +163,15 @@ export const SEARCHABLE_ROUTES: SearchableRoute[] = [
     icon: 'fa-solid fa-wand-magic-sparkles',
     category: 'search.category.gimmicks',
   },
+  {
+    labelKey: 'gimmicks.menu.football',
+    keywords: ['fussball', 'fußball', 'football', 'soccer', 'nogomet', 'bundesliga', 'live', 'liveticker', 'ergebnisse', 'results', 'rezultati', 'tabelle', 'table', 'tablica', 'torjäger', 'champions league', 'dfb-pokal', 'openligadb'],
+    description:
+      'Fußball Football Soccer Nogomet Bundesliga 2. Bundesliga 3. Liga DFB-Pokal Champions League Europa League Conference League Frauen-Bundesliga Liveticker live scores rezultati uživo Ergebnisse results Tabelle table tablica Spieltag matchday kolo Torjäger top scorers strijelci Teams OpenLigaDB',
+    route: '/gimmicks/football',
+    icon: 'fa-solid fa-futbol',
+    category: 'search.category.gimmicks',
+  },
   // {
   //   labelKey: 'gimmicks.menu.orbit',
   //   keywords: ['orbit', 'sonnensystem', 'solar system', 'planeten', 'planets', '3d', 'three.js', 'erde', 'jupiter', 'saturn'],

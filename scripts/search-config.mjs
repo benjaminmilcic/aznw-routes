@@ -111,6 +111,12 @@ export const SEARCH_ROUTES = [
     extra: 'KI Bildgenerator AI Image Generator Text zu Bild künstliche Intelligenz Kunst art umjetna inteligencija',
   },
   {
+    route: '/gimmicks/football', labelKey: 'gimmicks.menu.football',
+    icon: 'fa-solid fa-futbol', category: 'search.category.gimmicks',
+    prefixes: ['gimmicks.football', 'gimmicks.menu.football'],
+    extra: 'Fußball Football Soccer Nogomet Bundesliga Liveticker live scores Ergebnisse Tabelle Torjäger Champions League DFB-Pokal OpenLigaDB',
+  },
+  {
     route: '/gimmicks/telegram', label: 'Telegram',
     icon: 'fa-brands fa-telegram', category: 'search.category.gimmicks',
     prefixes: ['gimmicks.telegram'],

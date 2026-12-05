@@ -268,6 +268,10 @@
             "text": "deine Bildbeschreibung geht an Cloudflare Workers AI (USA)."
           },
           {
+            "label": "Fußball",
+            "text": "Spieldaten von OpenLigaDB (Deutschland), direkt aus deinem Browser abgerufen und im Browser zwischengespeichert. Vereinswappen werden von den Servern geladen, die OpenLigaDB angibt (z. B. Wikimedia, USA)."
+          },
+          {
             "label": "Online-Spiele",
             "text": "Spielstand, gewählter Name und Avatar laufen über Firebase von Google (Realtime Database und Firestore). Dafür meldet Firebase dich anonym an."
           },
@@ -331,7 +335,209 @@
       "movies": "Filme",
       "countries": "Länder",
       "imagegen": "KI-Bilder",
+      "football": "Fußball",
       "orbit": "Orbit"
+    },
+    "football": {
+      "loading": "Lade Daten …",
+      "error": "Die Daten konnten gerade nicht geladen werden. Neuer Versuch in Kürze.",
+      "noData": "Keine Daten",
+      "season": "Saison {{season}}",
+      "goal": "Tor!",
+      "door": {
+        "live": "Live-Ergebnisse"
+      },
+      "live": {
+        "badge": "{{n}} live",
+        "home": "Fußball-Startseite",
+        "today": "Heute",
+        "yesterday": "Gestern",
+        "tomorrow": "Morgen",
+        "title": "Spiele & Ergebnisse",
+        "matches": "Spiele",
+        "updated": "Stand {{time}}",
+        "refresh": "Aktualisieren",
+        "prevDay": "Vorheriger Spieltag",
+        "nextDay": "Nächster Spieltag",
+        "liveCount": "{{n}} live",
+        "matchCount": "{{n}} Spiele",
+        "loadingAll": "Lade alle Wettbewerbe …",
+        "noMatches": "An diesem Tag finden keine Spiele statt.",
+        "toNextDay": "Zum nächsten Spieltag",
+        "info": "Laufende Spiele werden alle 30 Sekunden aktualisiert. Die Daten pflegt die Community von"
+      },
+      "ticker": {
+        "title": "Tor-Ticker",
+        "empty": "Noch keine Tore an diesem Tag.",
+        "penalty": "Elfm.",
+        "ownGoal": "ET"
+      },
+      "footer": {
+        "data": "Daten:",
+        "disclaimer": "alle Angaben ohne Gewähr"
+      },
+      "theme": {
+        "label": "Farbschema",
+        "system": "System",
+        "light": "Hell",
+        "dark": "Dunkel"
+      },
+      "status": {
+        "ft": "Ende",
+        "ht": "HZ",
+        "et": "Verl.",
+        "provisional": "vorläufig",
+        "pendingHint": "Das Ergebnis ist noch nicht bestätigt."
+      },
+      "suffix": {
+        "aet": "n. V.",
+        "pen": "i. E."
+      },
+      "form": {
+        "W": "S",
+        "D": "U",
+        "L": "N"
+      },
+      "table": {
+        "team": "Team",
+        "played": "Sp.",
+        "playedLong": "Spiele",
+        "won": "S",
+        "draw": "U",
+        "lost": "N",
+        "goals": "Tore",
+        "points": "Pkt.",
+        "form": "Form",
+        "playingNow": "spielt gerade",
+        "mode": {
+          "total": "Gesamt",
+          "home": "Heim",
+          "away": "Auswärts"
+        },
+        "note": "Berechnet aus allen beendeten Spielen. Pfeile zeigen die Veränderung zum vorherigen Spieltag.",
+        "noteLive": "Live-Tabelle: Laufende Spiele sind mit dem aktuellen Spielstand eingerechnet."
+      },
+      "zones": {
+        "cl": "Champions League",
+        "el": "Europa League",
+        "eclQuali": "Conference-League-Quali",
+        "promotion": "Aufstieg",
+        "relegation": "Relegation",
+        "relegated": "Abstieg",
+        "playoffs": "Play-offs",
+        "eliminated": "Ausgeschieden"
+      },
+      "leagues": {
+        "bl1": "1. Bundesliga",
+        "bl2": "2. Bundesliga",
+        "bl3": "3. Liga",
+        "dfb": "DFB-Pokal",
+        "ucl": "Champions League",
+        "uel": "Europa League",
+        "uecl": "Conference League",
+        "ffb1": "Frauen-Bundesliga",
+        "dfbf": "DFB-Pokal Frauen",
+        "supercup": "Supercup"
+      },
+      "group": {
+        "matchday": "{{n}}. Spieltag",
+        "round": "{{n}}. Runde",
+        "r16": "Achtelfinale",
+        "qf": "Viertelfinale",
+        "sf": "Halbfinale",
+        "final": "Finale",
+        "playoffs": "Play-offs",
+        "leg1": "Hinspiel",
+        "leg2": "Rückspiel"
+      },
+      "tabs": {
+        "matchdays": "Spieltage",
+        "matches": "Spiele",
+        "table": "Tabelle",
+        "leaguePhase": "Ligaphase",
+        "stats": "Statistik",
+        "teams": "Teams"
+      },
+      "matchday": {
+        "prev": "Vorheriger Spieltag",
+        "next": "Nächster Spieltag",
+        "select": "Spieltag wählen",
+        "current": "aktuell",
+        "matches": "Spiele",
+        "goals": "Tore",
+        "goalsPerMatch": "Tore/Spiel",
+        "liveTable": "Live-Tabelle",
+        "fullTable": "Komplett"
+      },
+      "stats": {
+        "kpi": {
+          "played": "Spiele",
+          "goals": "Tore",
+          "goalsPerMatch": "Tore pro Spiel",
+          "homeWins": "Heimsiege",
+          "penaltyGoals": "Elfmetertore",
+          "ownGoals": "Eigentore",
+          "stoppageGoals": "Tore in der Nachspielzeit",
+          "draws": "Unentschieden"
+        },
+        "scorers": "Torjäger",
+        "scorerCount": "{{n}} Torschützen",
+        "penalties": "{{n}} Elfm.",
+        "noGoals": "Noch keine Tore.",
+        "more": "Mehr anzeigen",
+        "records": "Team-Rekorde",
+        "record": {
+          "bestAttack": "Bester Angriff",
+          "bestDefence": "Beste Abwehr",
+          "mostConceded": "Meiste Gegentore",
+          "mostDraws": "Meiste Remis"
+        },
+        "topGames": "Torreichste Spiele"
+      },
+      "match": {
+        "kickoffAt": "Anstoß {{date}}",
+        "halftime": "Halbzeit {{score}}",
+        "finished": "Beendet",
+        "pending": "Ergebnis ausstehend",
+        "kickoff": "Anstoß",
+        "viewers": "{{n}} Zuschauer",
+        "lastUpdate": "Letztes Update {{date}}",
+        "timeline": "Tore",
+        "noGoals": "Keine Tore.",
+        "notStarted": "Das Spiel hat noch nicht begonnen.",
+        "form": "Form",
+        "h2h": "Direkter Vergleich",
+        "wins": "{{n}} Siege {{team}}",
+        "draws": "{{n}} Remis",
+        "noH2h": "Keine früheren Duelle gefunden.",
+        "inDays": "in {{d}} T. {{h}} Std.",
+        "inHours": "in {{h}} Std. {{min}} Min.",
+        "inMinutes": "in {{min}} Min.",
+        "tag": {
+          "penalty": "Elfmeter",
+          "ownGoal": "Eigentor",
+          "stoppage": "Nachspielzeit"
+        }
+      },
+      "notFound": {
+        "league": "Diesen Wettbewerb gibt es hier nicht.",
+        "match": "Dieses Spiel wurde nicht gefunden.",
+        "team": "Dieses Team wurde nicht gefunden."
+      },
+      "team": {
+        "wins": "Siege",
+        "draws": "Remis",
+        "losses": "Niederl.",
+        "goals": "Tore",
+        "liveNow": "Jetzt live",
+        "nextMatch": "Nächstes Spiel",
+        "results": "Ergebnisse",
+        "fixtures": "Spielplan",
+        "noResults": "Noch keine Ergebnisse.",
+        "noFixtures": "Keine weiteren Spiele angesetzt.",
+        "scorers": "Torschützen",
+        "noScorers": "Noch keine Tore."
+      }
     },
     "imagegen": {
       "kicker": "KI-Bildgenerator",
@@ -1952,6 +2158,7 @@
       "charts": "Diagramme mit Chart.js: Balken, Linien und Kreise, die sich live über Eingabefelder verändern lassen.",
       "weather": "Wettervorhersage für jeden Ort: Temperatur, Regen und Klimadiagramme aus OpenMeteo, wahlweise per Standortabfrage.",
       "imagegen": "Bilder aus Textbeschreibungen erzeugen – ein KI-Bildgenerator auf Basis von Cloudflare Workers AI.",
+      "football": "Fußball live: Ergebnisse, Tabellen, Torjäger und Statistiken der Bundesliga, des DFB-Pokals und der europäischen Wettbewerbe – mit Daten von OpenLigaDB.",
       "countries": "Weltkarte mit Länderdaten: Hauptstadt, Einwohnerzahl, Sprachen, Währungen und Flagge zu jedem Land.",
       "recipesList": "Rezeptsammlung mit Bildern, Zutatenlisten und automatischer Übersetzung. Rezepte lassen sich drucken.",
       "moviesPopular": "Aktuell beliebte Filme mit Poster, Bewertung und Beschreibung – Daten von The Movie Database.",

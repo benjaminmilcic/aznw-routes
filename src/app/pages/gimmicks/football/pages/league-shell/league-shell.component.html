@@ -1,0 +1,22 @@
+@if (league(); as l) {
+  <header class="mb-6">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em]" [class]="l.accent">{{ 'gimmicks.football.season' | translate: { season } }}</p>
+    <h1 class="font-fb-display text-4xl font-bold uppercase leading-none sm:text-5xl">{{ i18n.league(l) }}</h1>
+    <nav class="fb-no-scrollbar mt-5 flex gap-1 overflow-x-auto border-b border-fb-ink/10">
+      @for (t of tabs(); track t.path) {
+        <a
+          [routerLink]="[fb, 'league', l.slug, t.path]"
+          routerLinkActive="!border-lime-500 !text-fb-ink"
+          class="-mb-px shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold uppercase tracking-wider text-fb-ink/50 transition hover:text-fb-ink"
+          >{{ t.labelKey | translate }}</a
+        >
+      }
+    </nav>
+  </header>
+  @if (error()) {
+    <div class="fb-card mb-4 p-6 text-fb-neg">{{ 'gimmicks.football.error' | translate }}</div>
+  }
+  <router-outlet />
+} @else {
+  <div class="fb-card p-8 text-center text-fb-ink/60">{{ 'gimmicks.football.notFound.league' | translate }}</div>
+}

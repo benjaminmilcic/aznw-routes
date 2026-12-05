@@ -339,6 +339,85 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'football',
+        // own light/dark design – keep the browser's default scrollbars
+        data: { scrollbar: 'none' },
+        loadComponent: () =>
+          import('./pages/gimmicks/football/football.component').then(
+            (m) => m.FootballComponent,
+          ),
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () =>
+              import('./pages/gimmicks/football/pages/live/live.component').then(
+                (m) => m.LiveComponent,
+              ),
+          },
+          {
+            path: 'league/:slug',
+            loadComponent: () =>
+              import('./pages/gimmicks/football/pages/league-shell/league-shell.component').then(
+                (m) => m.LeagueShellComponent,
+              ),
+            children: [
+              { path: '', pathMatch: 'full', redirectTo: 'matchday' },
+            {
+              path: 'matchday',
+              loadComponent: () =>
+                import('./pages/gimmicks/football/pages/matchday/matchday.component').then(
+                  (m) => m.MatchdayComponent,
+                ),
+            },
+            {
+              path: 'matchday/:nr',
+              loadComponent: () =>
+                import('./pages/gimmicks/football/pages/matchday/matchday.component').then(
+                  (m) => m.MatchdayComponent,
+                ),
+            },
+            {
+              path: 'table',
+              loadComponent: () =>
+                import('./pages/gimmicks/football/pages/table/table.component').then(
+                  (m) => m.TableComponent,
+                ),
+            },
+            {
+              path: 'stats',
+              loadComponent: () =>
+                import('./pages/gimmicks/football/pages/stats/stats.component').then(
+                  (m) => m.StatsComponent,
+                ),
+            },
+            {
+              path: 'teams',
+              loadComponent: () =>
+                import('./pages/gimmicks/football/pages/teams/teams.component').then(
+                  (m) => m.TeamsComponent,
+                ),
+            },
+            ],
+          },
+          {
+            path: 'match/:id',
+            loadComponent: () =>
+              import('./pages/gimmicks/football/pages/match/match.component').then(
+                (m) => m.MatchComponent,
+              ),
+          },
+          {
+            path: 'team/:id',
+            loadComponent: () =>
+              import('./pages/gimmicks/football/pages/team/team.component').then(
+                (m) => m.TeamComponent,
+              ),
+          },
+          { path: '**', redirectTo: '' },
+        ],
+      },
+      {
         path: 'countries',
         loadComponent: () =>
           import('./pages/gimmicks/countries/countries.component').then(

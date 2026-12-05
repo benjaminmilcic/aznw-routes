@@ -1,0 +1,20 @@
+@if (src() && !failed()) {
+  <img
+    [src]="src()"
+    [alt]="team().teamName"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    (error)="failed.set(true)"
+    class="object-contain drop-shadow"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+  />
+} @else {
+  <span
+    class="inline-flex items-center justify-center rounded-full bg-fb-ink/10 font-fb-display font-bold text-fb-ink/70"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    [style.font-size.px]="size() * 0.36"
+    >{{ initials() }}</span
+  >
+}

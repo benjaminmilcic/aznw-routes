@@ -1,0 +1,89 @@
+@if (!matches()) {
+  <app-fb-spinner />
+} @else {
+  <!-- Key figures -->
+  <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    @for (k of kpis(); track k.key) {
+      <div class="fb-card p-4">
+        <div class="font-fb-display text-3xl font-bold">{{ k.value }}</div>
+        <div class="text-[11px] uppercase tracking-wider text-fb-ink/40">{{ 'gimmicks.football.stats.kpi.' + k.key | translate }}</div>
+      </div>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <section class="fb-card">
+      <header class="flex items-center justify-between border-b border-fb-ink/5 px-4 py-2.5">
+        <h2 class="font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.stats.scorers' | translate }}</h2>
+        <span class="text-xs text-fb-ink/40">{{ 'gimmicks.football.stats.scorerCount' | translate: { n: scorers().length } }}</span>
+      </header>
+      <ol>
+        @for (s of visibleScorers(); track s.name + s.id; let i = $index) {
+          <li class="flex items-center gap-3 border-t border-fb-ink/[0.04] px-4 py-2 first:border-t-0">
+            <span class="w-7 text-right font-fb-display text-lg font-bold" [ngClass]="{ 'text-fb-accent': rank(i) === 1, 'text-fb-ink/40': rank(i) > 3 }">{{ rank(i) }}</span>
+            @if (s.team) {
+              <a [routerLink]="[fb, 'team', s.team.teamId]" [title]="s.team.teamName"><app-fb-team-logo [team]="s.team" [size]="22" /></a>
+            }
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-sm font-medium">{{ s.name }}</div>
+              <div class="mt-1 h-1.5 rounded-full bg-fb-ink/5">
+                <div class="h-full rounded-full bg-gradient-to-r from-lime-500 to-lime-300" [style.width.%]="(s.goals / maxGoals()) * 100"></div>
+              </div>
+            </div>
+            <span class="w-16 text-right">
+              <span class="font-fb-display text-xl font-bold">{{ s.goals }}</span>
+              @if (s.penalties) {
+                <span class="block text-[10px] text-fb-ink/40">{{ 'gimmicks.football.stats.penalties' | translate: { n: s.penalties } }}</span>
+              }
+            </span>
+          </li>
+        } @empty {
+          <li class="px-4 py-10 text-center text-sm text-fb-ink/40">{{ 'gimmicks.football.stats.noGoals' | translate }}</li>
+        }
+      </ol>
+      @if (scorers().length > limit()) {
+        <button
+          type="button"
+          (click)="limit.set(limit() + 30)"
+          class="w-full border-t border-fb-ink/5 py-3 text-xs font-semibold uppercase tracking-wider text-fb-ink/50 hover:text-fb-accent"
+        >
+          {{ 'gimmicks.football.stats.more' | translate }}
+        </button>
+      }
+    </section>
+
+    <aside class="space-y-6">
+      @if (teamStats(); as ts) {
+        <section class="fb-card">
+          <h2 class="border-b border-fb-ink/5 px-4 py-2.5 font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.stats.records' | translate }}</h2>
+          <dl class="divide-y divide-fb-ink/[0.04] text-sm">
+            @for (t of ts; track t.key) {
+              <div class="flex items-center gap-3 px-4 py-2.5">
+                <app-fb-team-logo [team]="t.team" [size]="22" />
+                <div class="min-w-0 flex-1">
+                  <dt class="text-[11px] uppercase tracking-wider text-fb-ink/40">{{ 'gimmicks.football.stats.record.' + t.key | translate }}</dt>
+                  <dd class="truncate">{{ t.team.teamName }}</dd>
+                </div>
+                <span class="font-fb-display text-xl font-bold">{{ t.value }}</span>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+
+      <section class="fb-card">
+        <h2 class="border-b border-fb-ink/5 px-4 py-2.5 font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.stats.topGames' | translate }}</h2>
+        <ul class="divide-y divide-fb-ink/[0.04]">
+          @for (g of topGames(); track g.m.matchID) {
+            <li>
+              <a [routerLink]="[fb, 'match', g.m.matchID]" class="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-fb-ink/[0.03]">
+                <span class="min-w-0 flex-1 truncate">{{ g.m.team1.shortName }} – {{ g.m.team2.shortName }}</span>
+                <span class="font-fb-display text-lg font-bold tabular-nums">{{ g.h }}:{{ g.a }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    </aside>
+  </div>
+}

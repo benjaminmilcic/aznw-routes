@@ -8,7 +8,8 @@ import { filter } from 'rxjs';
  * The color is set as `data: { scrollbar: '...' }` on the route (the deepest
  * route wins, children inherit from their parent) and ends up as
  * `data-scrollbar` on <html>. The color pairs themselves are in styles.scss.
- * Without a value the scrollbars stay at the browser default.
+ * Without a value the scrollbars stay at the browser default. A child route can
+ * set `scrollbar: 'none'` to reset an inherited color to the browser default.
  */
 @Injectable({ providedIn: 'root' })
 export class ScrollbarThemeService {
@@ -27,7 +28,7 @@ export class ScrollbarThemeService {
         }
 
         const html = this.document.documentElement;
-        if (theme) {
+        if (theme && theme !== 'none') {
           html.dataset['scrollbar'] = theme;
         } else {
           delete html.dataset['scrollbar'];

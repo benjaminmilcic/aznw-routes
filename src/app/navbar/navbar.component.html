@@ -243,6 +243,17 @@
 
             <a
               class="mega-item"
+              [routerLink]="['/gimmicks/football']" routerLinkActive="gimmick-active"
+              (click)="gimmicksExpanded = false"
+            >
+              <div class="mega-icon lime">
+                <i class="fa-solid fa-futbol"></i>
+              </div>
+              <span>{{ "gimmicks.menu.football" | translate }}</span>
+            </a>
+
+            <a
+              class="mega-item"
               [routerLink]="['/gimmicks/telegram']" routerLinkActive="gimmick-active"
               (click)="gimmicksExpanded = false"
             >
@@ -537,6 +548,14 @@
         >
           <div class="sublink-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
           <span>{{ "gimmicks.menu.imagegen" | translate }}</span>
+        </a>
+        <a
+          class="mobile-sublink"
+          [routerLink]="['/gimmicks/football']" routerLinkActive="gimmick-active"
+          (click)="closeMobileMenu()"
+        >
+          <div class="sublink-icon lime"><i class="fa-solid fa-futbol"></i></div>
+          <span>{{ "gimmicks.menu.football" | translate }}</span>
         </a>
         <a
           class="mobile-sublink"

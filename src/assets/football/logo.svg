@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="s" cx="38%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f1f3f6"/>
+      <stop offset="1" stop-color="#b9c0ca"/>
+    </radialGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4351"/>
+      <stop offset="1" stop-color="#14181f"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="32" cy="32" r="22"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#a3e635"/>
+  <circle cx="32" cy="33.2" r="22" fill="#000" opacity=".18"/>
+  <circle cx="32" cy="32" r="22" fill="url(#s)"/>
+  <g clip-path="url(#c)">
+    <g stroke="#8d95a1" stroke-width="1.1" stroke-linecap="round" fill="none">
+      <path d="M32.00 24.40L32.00 17.20"/><path d="M39.23 29.65L46.08 27.43"/><path d="M36.47 38.15L40.70 43.97"/><path d="M27.53 38.15L23.30 43.97"/><path d="M24.77 29.65L17.92 27.43"/><path d="M24.96 12.09L17.35 14.56"/><path d="M39.04 12.09L46.65 14.56"/><path d="M48.76 19.15L44.06 12.68"/><path d="M53.11 32.54L53.11 40.54"/><path d="M49.40 43.97L54.10 37.50"/><path d="M38.01 52.25L30.40 54.72"/><path d="M25.99 52.25L33.60 54.72"/><path d="M14.60 43.97L9.90 37.50"/><path d="M10.89 32.54L10.89 40.54"/><path d="M15.24 19.15L19.94 12.68"/>
+    </g>
+    <g fill="url(#p)" stroke="#14181f" stroke-width=".8" stroke-linejoin="round">
+      <polygon points="32.00,17.20 24.96,12.09 27.65,3.81 36.35,3.81 39.04,12.09"/><polygon points="46.08,27.43 48.76,19.15 57.46,19.15 60.15,27.43 53.11,32.54"/><polygon points="40.70,43.97 49.40,43.97 52.09,52.25 45.05,57.36 38.01,52.25"/><polygon points="23.30,43.97 25.99,52.25 18.95,57.36 11.91,52.25 14.60,43.97"/><polygon points="17.92,27.43 10.89,32.54 3.85,27.43 6.54,19.15 15.24,19.15"/>
+      <polygon points="32.00,24.40 39.23,29.65 36.47,38.15 27.53,38.15 24.77,29.65"/>
+    </g>
+    <ellipse cx="25" cy="20" rx="9" ry="5.5" fill="#fff" opacity=".45" transform="rotate(-30 25 20)"/>
+  </g>
+  <circle cx="32" cy="32" r="21.6" fill="none" stroke="#5b6472" stroke-width=".9" opacity=".7"/>
+</svg>

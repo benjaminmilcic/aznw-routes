@@ -1,0 +1,77 @@
+@if (!matches()) {
+  <app-fb-spinner />
+} @else {
+  <div class="grid grid-cols-1 gap-6" [class]="league()?.hasTable ? 'lg:grid-cols-[minmax(0,1fr)_22rem]' : ''">
+    <div>
+      <!-- Matchday selection -->
+      <div class="fb-card mb-4 flex items-center gap-2 p-2">
+        <button type="button" class="fb-nav-btn" [disabled]="!prev()" (click)="go(prev())" [attr.aria-label]="'gimmicks.football.matchday.prev' | translate">‹</button>
+        <!-- Visible label may wrap; the transparent native select on top opens the list -->
+        <div class="relative min-w-0 flex-1 rounded-lg transition hover:bg-fb-ink/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-lime-400">
+          <div class="pointer-events-none flex min-h-[2.75rem] flex-col items-center justify-center px-2 py-1 text-center">
+            <span class="font-fb-display text-lg font-bold uppercase leading-tight tracking-wide sm:text-xl">{{ activeName() }}</span>
+            @if (active() === current()) {
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-fb-accent">{{ 'gimmicks.football.matchday.current' | translate }}</span>
+            }
+          </div>
+          <select
+            class="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+            [attr.aria-label]="'gimmicks.football.matchday.select' | translate"
+            (change)="go(+$any($event.target).value)"
+          >
+            @for (g of groups(); track g.id) {
+              <option [value]="g.id" [selected]="g.id === active()">
+                {{ i18n.groupName(g.name) }}{{ g.id === current() ? ' (' + ('gimmicks.football.matchday.current' | translate) + ')' : '' }}
+              </option>
+            }
+          </select>
+        </div>
+        <button type="button" class="fb-nav-btn" [disabled]="!next()" (click)="go(next())" [attr.aria-label]="'gimmicks.football.matchday.next' | translate">›</button>
+      </div>
+
+      @if (summary(); as s) {
+        <div class="mb-4 grid grid-cols-3 gap-2 text-center">
+          <div class="fb-card py-3">
+            <div class="font-fb-display text-2xl font-bold">{{ s.played }}/{{ s.total }}</div>
+            <div class="text-[11px] uppercase tracking-wider text-fb-ink/40">{{ 'gimmicks.football.matchday.matches' | translate }}</div>
+          </div>
+          <div class="fb-card py-3">
+            <div class="font-fb-display text-2xl font-bold">{{ s.goals }}</div>
+            <div class="text-[11px] uppercase tracking-wider text-fb-ink/40">{{ 'gimmicks.football.matchday.goals' | translate }}</div>
+          </div>
+          <div class="fb-card py-3">
+            <div class="font-fb-display text-2xl font-bold">{{ s.avg }}</div>
+            <div class="text-[11px] uppercase tracking-wider text-fb-ink/40">{{ 'gimmicks.football.matchday.goalsPerMatch' | translate }}</div>
+          </div>
+        </div>
+      }
+
+      <div class="space-y-4">
+        @for (d of byDay(); track d.key) {
+          <section class="fb-card overflow-hidden">
+            <h3 class="border-b border-fb-ink/5 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-fb-ink/50">{{ d.ts | fbDate: 'longDay' }}</h3>
+            <div class="space-y-1 p-1.5">
+              @for (m of d.matches; track m.matchID) {
+                <app-fb-match-row [match]="m" />
+              }
+            </div>
+          </section>
+        }
+      </div>
+    </div>
+
+    @if (league()?.hasTable && table().length) {
+      <aside>
+        <section class="fb-card sticky top-44 pb-2">
+          <header class="flex items-center justify-between border-b border-fb-ink/5 px-4 py-2.5">
+            <h2 class="font-fb-display text-lg font-bold uppercase tracking-wide">
+              {{ (anyLive() ? 'gimmicks.football.matchday.liveTable' : 'gimmicks.football.tabs.table') | translate }}
+            </h2>
+            <a [routerLink]="[fb, 'league', slug(), 'table']" class="text-xs text-fb-ink/40 hover:text-fb-ink">{{ 'gimmicks.football.matchday.fullTable' | translate }} →</a>
+          </header>
+          <app-fb-league-table [rows]="table()" [league]="league()" [compact]="true" />
+        </section>
+      </aside>
+    }
+  </div>
+}

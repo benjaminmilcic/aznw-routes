@@ -12,6 +12,7 @@ describe('Scrollbalken-Farben', () => {
     { path: '/gimmicks', theme: 'wood' },
     { path: '/gimmicks/weather', theme: 'wood' },
     { path: '/gimmicks/imagegen', theme: 'wood' },
+    { path: '/gimmicks/football', theme: undefined },
     { path: '/gimmicks/calendar', theme: 'water' },
     { path: '/gimmicks/games/connect-four', theme: 'water' },
     { path: '/gimmicks/recipes/list', theme: 'water' },

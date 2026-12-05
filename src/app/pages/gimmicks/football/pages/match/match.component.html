@@ -1,0 +1,184 @@
+@if (match(); as m) {
+  <!-- Scoreboard -->
+  <section class="fb-card relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(163,230,53,0.12),transparent_60%)]"></div>
+    @if (status() === 'live') {
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.18),transparent_60%)]"></div>
+    }
+    <div class="relative px-4 pb-8 pt-5 sm:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs uppercase tracking-wider text-fb-ink/50">
+        @if (league(); as l) {
+          <a [routerLink]="[fb, 'league', l.slug, 'matchday', m.group.groupOrderID]" class="font-semibold hover:underline" [class]="l.accent">{{ i18n.league(l) }}</a>
+        } @else {
+          <span>{{ m.leagueName }}</span>
+        }
+        <span>·</span><span>{{ i18n.groupName(m.group.groupName) }}</span> <span>·</span
+        ><span>{{ 'gimmicks.football.match.kickoffAt' | translate: { date: i18n.date(ko(), 'full') } }}</span>
+      </div>
+
+      <div class="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 sm:items-center sm:gap-8">
+        @for (side of sides(); track side.key) {
+          <a
+            [routerLink]="[fb, 'team', side.team.teamId]"
+            class="group flex flex-col items-center gap-3 text-center"
+            [style.order]="side.order"
+          >
+            <app-fb-team-logo [team]="side.team" [size]="logoSize()" />
+            <span class="w-full break-words font-fb-display text-base font-bold uppercase leading-tight [hyphens:auto] group-hover:text-fb-accent sm:text-2xl">
+              <span class="sm:hidden">{{ side.team.shortName || side.team.teamName }}</span>
+              <span class="hidden sm:inline">{{ side.team.teamName }}</span>
+            </span>
+          </a>
+        }
+
+        <div class="order-2 flex flex-col items-center">
+          @if (sc(); as s) {
+            <div class="whitespace-nowrap font-fb-display text-6xl font-bold tabular-nums leading-none sm:text-8xl" [class.text-fb-live]="status() === 'live'">
+              {{ s.home }}<span class="px-1 text-fb-ink/30">:</span>{{ s.away }}
+            </div>
+            @if (s.penalties) {
+              <div class="mt-1 text-sm text-fb-ink/60">{{ s.penalties.home }}:{{ s.penalties.away }} {{ i18n.suffix('pen') }}</div>
+            } @else if (s.suffix) {
+              <div class="mt-1 text-sm text-fb-ink/60">{{ i18n.suffix(s.suffix) }}</div>
+            }
+            @if (s.halftime) {
+              <div class="mt-1 text-xs text-fb-ink/40">{{ 'gimmicks.football.match.halftime' | translate: { score: s.halftime.home + ':' + s.halftime.away } }}</div>
+            }
+          } @else {
+            <div class="font-fb-display text-5xl font-bold text-fb-ink/30 sm:text-7xl">{{ ko() | fbDate: 'time' }}</div>
+            <div class="mt-1 text-xs text-fb-ink/40">{{ countdown() }}</div>
+          }
+          <div class="mt-3">
+            @switch (status()) {
+              @case ('live') {
+                <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-red-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white"
+                  ><span class="fb-live-dot !bg-white"></span>Live · {{ minute() }}</span
+                >
+              }
+              @case ('finished') {
+                <span class="rounded-full bg-fb-ink/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-fb-ink/60">{{
+                  'gimmicks.football.match.finished' | translate
+                }}</span>
+              }
+              @case ('pending') {
+                <span class="rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-fb-warn">{{
+                  'gimmicks.football.match.pending' | translate
+                }}</span>
+              }
+              @default {
+                <span class="rounded-full bg-lime-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-fb-accent">{{
+                  'gimmicks.football.match.kickoff' | translate
+                }}</span>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="relative flex flex-wrap justify-center gap-x-6 gap-y-1 border-t border-fb-ink/5 px-4 py-3 text-xs text-fb-ink/50">
+      @if (m.location?.locationStadium || m.location?.locationCity) {
+        <span>🏟️ {{ m.location?.locationStadium }}{{ m.location?.locationCity ? ', ' + m.location?.locationCity : '' }}</span>
+      }
+      @if (m.numberOfViewers) {
+        <span>👥 {{ 'gimmicks.football.match.viewers' | translate: { n: i18n.number(m.numberOfViewers) } }}</span>
+      }
+      <span>{{ 'gimmicks.football.match.lastUpdate' | translate: { date: i18n.date(m.lastUpdateDateTime, 'update') } }}</span>
+    </div>
+  </section>
+
+  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <!-- Goal timeline -->
+    <section class="fb-card">
+      <h2 class="border-b border-fb-ink/5 px-4 py-2.5 font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.match.timeline' | translate }}</h2>
+      @if (goals().length) {
+        <ol class="relative px-4 py-4">
+          <span class="absolute inset-y-4 left-1/2 w-px -translate-x-1/2 bg-fb-ink/10"></span>
+          @for (g of goals(); track g.goalID) {
+            @let home = isHomeGoal(g, $index);
+            <li class="relative grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 py-2">
+              <div class="text-right" [class.invisible]="!home">
+                <div class="text-sm font-semibold">{{ g.goalGetterName }}</div>
+                <div class="text-[11px] text-fb-ink/45">{{ tags(g) }}</div>
+              </div>
+              <div class="z-10 flex flex-col items-center">
+                <span class="rounded-full border border-fb-ink/10 bg-fb-elevated px-2.5 py-1 font-fb-display text-sm font-bold tabular-nums">
+                  {{ g.scoreTeam1 }}:{{ g.scoreTeam2 }}
+                </span>
+                <span class="mt-0.5 text-[11px] font-semibold text-fb-accent">{{ g.matchMinute != null ? g.matchMinute + "'" : '–' }}</span>
+              </div>
+              <div [class.invisible]="home">
+                <div class="text-sm font-semibold">{{ g.goalGetterName }}</div>
+                <div class="text-[11px] text-fb-ink/45">{{ tags(g) }}</div>
+              </div>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="px-4 py-10 text-center text-sm text-fb-ink/40">
+          {{ (status() === 'scheduled' ? 'gimmicks.football.match.notStarted' : 'gimmicks.football.match.noGoals') | translate }}
+        </p>
+      }
+    </section>
+
+    <!-- Form -->
+    <section class="fb-card">
+      <h2 class="border-b border-fb-ink/5 px-4 py-2.5 font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.match.form' | translate }}</h2>
+      <div class="space-y-4 p-4">
+        @for (side of form(); track side.team.teamId) {
+          <div>
+            <div class="mb-2 flex items-center gap-2 text-sm font-semibold"><app-fb-team-logo [team]="side.team" [size]="20" /> {{ side.team.teamName }}</div>
+            <div class="flex flex-wrap gap-1.5">
+              @for (f of side.items; track f.m.matchID) {
+                <a
+                  [routerLink]="[fb, 'match', f.m.matchID]"
+                  [title]="f.m.team1.shortName + ' ' + f.label + ' ' + f.m.team2.shortName"
+                  class="flex h-9 min-w-9 items-center justify-center rounded-md px-1.5 text-xs font-bold tabular-nums text-white"
+                  [class]="f.o === 'W' ? 'bg-emerald-500/80' : f.o === 'D' ? 'bg-zinc-500/80' : 'bg-rose-500/80'"
+                  >{{ f.label }}</a
+                >
+              } @empty {
+                <span class="text-xs text-fb-ink/40">{{ 'gimmicks.football.noData' | translate }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <!-- Head-to-head -->
+  <section class="fb-card mt-6">
+    <header class="flex flex-col gap-1 border-b border-fb-ink/5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.match.h2h' | translate }}</h2>
+      @if (h2hStats(); as s) {
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 whitespace-nowrap text-xs">
+          <span class="text-fb-pos">{{ 'gimmicks.football.match.wins' | translate: { n: s.w1, team: m.team1.shortName } }}</span>
+          <span class="text-fb-ink/50">{{ 'gimmicks.football.match.draws' | translate: { n: s.d } }}</span>
+          <span class="text-fb-info">{{ 'gimmicks.football.match.wins' | translate: { n: s.w2, team: m.team2.shortName } }}</span>
+        </div>
+      }
+    </header>
+    @if (h2h() === null) {
+      <app-fb-spinner />
+    } @else {
+      @if (h2hStats(); as s) {
+        <div class="flex h-2 overflow-hidden">
+          <div class="bg-emerald-400" [style.flex]="s.w1"></div>
+          <div class="bg-zinc-500" [style.flex]="s.d"></div>
+          <div class="bg-sky-400" [style.flex]="s.w2"></div>
+        </div>
+      }
+      <div class="space-y-1 p-1.5">
+        @for (x of h2hList(); track x.matchID) {
+          <app-fb-match-row [match]="x" [showDate]="true" />
+        } @empty {
+          <p class="px-4 py-8 text-center text-sm text-fb-ink/40">{{ 'gimmicks.football.match.noH2h' | translate }}</p>
+        }
+      </div>
+    }
+  </section>
+} @else if (failed()) {
+  <div class="fb-card p-8 text-center text-fb-ink/60">{{ 'gimmicks.football.notFound.match' | translate }}</div>
+} @else {
+  <app-fb-spinner />
+}

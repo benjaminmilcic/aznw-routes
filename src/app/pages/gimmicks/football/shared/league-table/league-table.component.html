@@ -1,0 +1,89 @@
+<div class="overflow-x-auto">
+  <table class="w-full border-separate border-spacing-0 text-sm tabular-nums">
+    <thead>
+      <tr class="text-left text-[11px] uppercase tracking-wider text-fb-ink/40">
+        <th class="w-10 py-2 pl-3 text-center font-medium">#</th>
+        <th class="py-2 font-medium">{{ 'gimmicks.football.table.team' | translate }}</th>
+        <th class="px-1.5 py-2 text-center font-medium" [title]="'gimmicks.football.table.playedLong' | translate">
+          {{ 'gimmicks.football.table.played' | translate }}
+        </th>
+        @if (!compact()) {
+          <th class="hidden px-1.5 py-2 text-center font-medium sm:table-cell">{{ 'gimmicks.football.table.won' | translate }}</th>
+          <th class="hidden px-1.5 py-2 text-center font-medium sm:table-cell">{{ 'gimmicks.football.table.draw' | translate }}</th>
+          <th class="hidden px-1.5 py-2 text-center font-medium sm:table-cell">{{ 'gimmicks.football.table.lost' | translate }}</th>
+          <th class="hidden px-1.5 py-2 text-center font-medium md:table-cell">{{ 'gimmicks.football.table.goals' | translate }}</th>
+        }
+        <th class="px-1.5 py-2 text-center font-medium">+/-</th>
+        <th class="px-2 py-2 text-center font-medium">{{ 'gimmicks.football.table.points' | translate }}</th>
+        @if (!compact()) {
+          <th class="hidden py-2 pr-3 text-center font-medium lg:table-cell">{{ 'gimmicks.football.table.form' | translate }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.team.teamId) {
+        <tr class="group transition hover:bg-fb-ink/[0.04]" [ngClass]="{ 'bg-lime-400/10': r.team.teamId === highlight() }">
+          <td class="relative border-t border-fb-ink/5 py-2 pl-3 text-center">
+            @if (zoneFor(r.rank); as z) {
+              <span class="absolute inset-y-1 left-0 w-1 rounded-r" [class]="z.color" [title]="'gimmicks.football.zones.' + z.label | translate"></span>
+            }
+            <span class="font-fb-display text-base font-semibold">{{ r.rank }}</span>
+            @if (r.prevRank != null && r.prevRank !== r.rank) {
+              <span class="absolute right-0 top-1/2 -translate-y-1/2 text-[9px]" [class]="r.prevRank > r.rank ? 'text-fb-pos' : 'text-fb-neg'">
+                {{ r.prevRank > r.rank ? '▲' : '▼' }}
+              </span>
+            }
+          </td>
+          <td class="border-t border-fb-ink/5 py-2 pl-2">
+            <a [routerLink]="[fb, 'team', r.team.teamId]" class="flex min-w-0 items-center gap-2.5 hover:text-fb-accent">
+              <app-fb-team-logo [team]="r.team" [size]="22" />
+              <span class="truncate" [class.max-w-36]="compact()">
+                <span class="sm:hidden">{{ r.team.shortName || r.team.teamName }}</span>
+                <span class="hidden sm:inline">{{ compact() ? r.team.shortName || r.team.teamName : r.team.teamName }}</span>
+              </span>
+              @if (r.live) {
+                <span class="fb-live-dot shrink-0" [title]="'gimmicks.football.table.playingNow' | translate"></span>
+              }
+            </a>
+          </td>
+          <td class="border-t border-fb-ink/5 px-1.5 py-2 text-center text-fb-ink/70">{{ r.played }}</td>
+          @if (!compact()) {
+            <td class="hidden border-t border-fb-ink/5 px-1.5 py-2 text-center text-fb-ink/70 sm:table-cell">{{ r.won }}</td>
+            <td class="hidden border-t border-fb-ink/5 px-1.5 py-2 text-center text-fb-ink/70 sm:table-cell">{{ r.draw }}</td>
+            <td class="hidden border-t border-fb-ink/5 px-1.5 py-2 text-center text-fb-ink/70 sm:table-cell">{{ r.lost }}</td>
+            <td class="hidden border-t border-fb-ink/5 px-1.5 py-2 text-center text-fb-ink/70 md:table-cell">{{ r.goals }}:{{ r.against }}</td>
+          }
+          <td
+            class="border-t border-fb-ink/5 px-1.5 py-2 text-center"
+            [class]="r.diff > 0 ? 'text-fb-pos' : r.diff < 0 ? 'text-fb-neg' : 'text-fb-ink/60'"
+          >
+            {{ r.diff > 0 ? '+' : '' }}{{ r.diff }}
+          </td>
+          <td class="border-t border-fb-ink/5 px-2 py-2 text-center font-fb-display text-base font-bold">{{ r.points }}</td>
+          @if (!compact()) {
+            <td class="hidden border-t border-fb-ink/5 py-2 pr-3 lg:table-cell">
+              <div class="flex justify-center gap-1">
+                @for (f of r.form; track $index) {
+                  <span
+                    class="inline-flex size-5 items-center justify-center rounded text-[10px] font-bold text-white"
+                    [class]="f === 'W' ? 'bg-emerald-500/80' : f === 'D' ? 'bg-zinc-500/80' : 'bg-rose-500/80'"
+                    >{{ i18n.outcome(f) }}</span
+                  >
+                }
+              </div>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (!compact() && league()?.zones?.length) {
+  <div class="flex flex-wrap gap-x-4 gap-y-1 px-3 pt-3 text-[11px] text-fb-ink/50">
+    @for (z of uniqueZones(); track z.label) {
+      <span class="inline-flex items-center gap-1.5"
+        ><span class="h-2.5 w-1 rounded" [class]="z.color"></span>{{ 'gimmicks.football.zones.' + z.label | translate }}</span
+      >
+    }
+  </div>
+}

@@ -36,6 +36,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   { path: '/gimmicks/charts', titleKey: 'gimmicks.menu.charts', descriptionKey: 'charts' },
   { path: '/gimmicks/weather', titleKey: 'gimmicks.menu.weather', descriptionKey: 'weather' },
   { path: '/gimmicks/imagegen', titleKey: 'gimmicks.menu.imagegen', descriptionKey: 'imagegen' },
+  { path: '/gimmicks/football', titleKey: 'gimmicks.menu.football', descriptionKey: 'football' },
   { path: '/gimmicks/countries', titleKey: 'gimmicks.menu.countries', descriptionKey: 'countries' },
 
   { path: '/gimmicks/recipes/list', titleKey: 'gimmicks.recipes.recipeList', descriptionKey: 'recipesList' },

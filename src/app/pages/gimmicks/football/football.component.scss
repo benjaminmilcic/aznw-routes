@@ -1,0 +1,208 @@
+// Football gimmick: own light/dark scheme via CSS variables.
+// The Tailwind colors fb-* (tailwind.config.js) point to these variables, so a single class
+// like text-fb-ink works in both modes. Values are RGB channels, so opacity modifiers
+// (text-fb-ink/40) keep working.
+
+:host {
+  display: block;
+}
+
+.fb-root {
+  // ----- Light (default) -----
+  --fb-ink: 13 17 23;
+  --fb-page: 238 240 243;
+  --fb-elevated: 255 255 255;
+  --fb-surface: #ffffff;
+  --fb-accent: 77 124 15; // lime-700
+  --fb-live: 220 38 38; // red-600
+  --fb-pos: 4 120 87; // emerald-700
+  --fb-neg: 225 29 72; // rose-600
+  --fb-warn: 180 83 9; // amber-700
+  --fb-info: 3 105 161; // sky-700
+  --fb-card-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --fb-glow-1: rgba(101, 163, 13, 0.1);
+  --fb-glow-2: rgba(14, 165, 233, 0.08);
+
+  &.fb-dark {
+    --fb-ink: 255 255 255;
+    --fb-page: 7 9 13;
+    --fb-elevated: 24 24 27;
+    --fb-surface: rgb(255 255 255 / 0.025);
+    --fb-accent: 190 242 100; // lime-300
+    --fb-live: 252 165 165; // red-300
+    --fb-pos: 110 231 183; // emerald-300
+    --fb-neg: 253 164 175; // rose-300
+    --fb-warn: 252 211 77; // amber-300
+    --fb-info: 125 211 252; // sky-300
+    --fb-card-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2);
+    --fb-glow-1: rgba(163, 230, 53, 0.07);
+    --fb-glow-2: rgba(56, 189, 248, 0.06);
+    color-scheme: dark;
+  }
+
+  min-height: 100vh;
+  padding-top: 70px; // fixed site navbar
+  color: rgb(var(--fb-ink));
+  background-color: rgb(var(--fb-page));
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, var(--fb-glow-1), transparent 60%),
+    radial-gradient(50rem 30rem at 110% 0%, var(--fb-glow-2), transparent 60%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+// Small reset for the gimmick: the app runs Tailwind without preflight.
+// :where() keeps the specificity at 0, so every Tailwind utility still wins.
+::ng-deep :where(.fb-root) {
+  :where(*, ::before, ::after) {
+    box-sizing: border-box;
+  }
+  :where(h1, h2, h3, p, ol, ul, dl, dd, figure) {
+    margin: 0;
+  }
+  :where(h1, h2, h3) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(ol, ul) {
+    list-style: none;
+    padding: 0;
+  }
+  :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(button, select, input) {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    background: transparent;
+  }
+  :where(button, [role='button']) {
+    cursor: pointer;
+  }
+  :where(img, svg) {
+    display: block;
+    max-width: 100%;
+  }
+  :where(table) {
+    text-indent: 0;
+    border-color: inherit;
+  }
+}
+
+// Building blocks shared by all pages of the gimmick (child components are rendered
+// inside the router outlet, hence ::ng-deep – scoped to this component by :host).
+:host ::ng-deep {
+  .fb-card {
+    border-radius: 1rem;
+    border: 1px solid rgb(var(--fb-ink) / 0.07);
+    background: var(--fb-surface);
+    box-shadow: var(--fb-card-shadow);
+  }
+
+  .fb-day-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--fb-ink) / 0.07);
+    background: var(--fb-surface);
+    color: rgb(var(--fb-ink) / 0.7);
+    transition:
+      border-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      border-color: rgb(var(--fb-ink) / 0.2);
+      color: rgb(var(--fb-ink));
+    }
+  }
+
+  .fb-day-btn-active,
+  .fb-day-btn-active:hover {
+    border-color: #a3e635;
+    background: #a3e635;
+    color: #000;
+    opacity: 1;
+  }
+
+  .fb-nav-btn {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-size: 1.5rem;
+    color: rgb(var(--fb-ink) / 0.6);
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover:not(:disabled) {
+      background: rgb(var(--fb-ink) / 0.05);
+      color: rgb(var(--fb-ink));
+    }
+
+    &:disabled {
+      opacity: 0.2;
+    }
+  }
+
+  .fb-live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: #ef4444;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: inherit;
+      animation: fb-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  }
+
+  .fb-no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .fb-goal-toast {
+    animation: fb-goal-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  select option {
+    background: rgb(var(--fb-elevated));
+    color: rgb(var(--fb-ink));
+  }
+}
+
+@keyframes fb-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes fb-goal-in {
+  from {
+    transform: translateY(1.5rem) scale(0.9);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,68 @@
+<div class="fb-root font-[Inter,system-ui,sans-serif]" [class.fb-dark]="theme.isDark()">
+  <!-- Sub navigation below the fixed site navbar -->
+  <div class="sticky top-[70px] z-40 border-b border-fb-ink/5 bg-fb-page/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 sm:gap-4">
+      <a [routerLink]="fb" class="flex shrink-0 items-center" [attr.aria-label]="'gimmicks.football.live.home' | translate">
+        <img src="assets/football/logo.svg" alt="" width="36" height="36" class="size-9 rounded-[10px] shadow-[0_0_24px_-6px] shadow-lime-400" />
+      </a>
+      <a
+        [routerLink]="fb"
+        routerLinkActive="!bg-red-500 !text-white"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="ml-auto inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-red-500/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-fb-live transition hover:bg-red-500/20"
+      >
+        @if (liveCount() > 0) {
+          <span class="fb-live-dot"></span> {{ 'gimmicks.football.live.badge' | translate: { n: liveCount() } }}
+        } @else {
+          {{ 'gimmicks.football.live.today' | translate }}
+        }
+      </a>
+      <app-fb-theme-toggle />
+    </div>
+    <nav
+      class="fb-no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-2 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:flex-wrap md:overflow-visible md:[mask-image:none]"
+    >
+      @for (l of leagues; track l.slug) {
+        <a
+          [routerLink]="[fb, 'league', l.slug]"
+          routerLinkActive="!bg-fb-ink/10 !text-fb-ink"
+          class="shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-fb-ink/55 transition hover:bg-fb-ink/5 hover:text-fb-ink"
+          >{{ i18n.league(l) }}</a
+        >
+      }
+    </nav>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:py-8">
+    <router-outlet />
+  </main>
+
+  <footer class="mx-auto max-w-7xl px-4 pb-10 pt-6 text-center text-xs text-fb-ink/40">
+    {{ 'gimmicks.football.footer.data' | translate }}
+    <a href="https://www.openligadb.de" target="_blank" rel="noopener" class="text-fb-ink/60 underline-offset-2 hover:text-fb-accent hover:underline">OpenLigaDB</a>
+    · {{ 'gimmicks.football.footer.disclaimer' | translate }}
+  </footer>
+
+  <!-- Goal notifications -->
+  <div class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-4 sm:items-end">
+    @for (e of store.goalEvents(); track e.id) {
+      <a
+        [routerLink]="[fb, 'match', e.match.matchID]"
+        (click)="store.dismissGoal(e.id)"
+        class="fb-goal-toast pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-lime-400/40 bg-fb-elevated/95 p-3 shadow-2xl shadow-lime-500/20 backdrop-blur"
+      >
+        <span class="font-fb-display text-2xl font-bold uppercase text-fb-accent">{{ 'gimmicks.football.goal' | translate }}</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 text-sm font-semibold">
+            <app-fb-team-logo [team]="e.match.team1" [size]="18" />
+            <span class="truncate">{{ e.match.team1.shortName }}</span>
+            <span class="font-fb-display text-lg tabular-nums">{{ e.home }}:{{ e.away }}</span>
+            <span class="truncate">{{ e.match.team2.shortName }}</span>
+            <app-fb-team-logo [team]="e.match.team2" [size]="18" />
+          </div>
+          <div class="truncate text-xs text-fb-ink/50">{{ e.minute ? e.minute + "'" : '' }} {{ e.scorer }} · {{ i18n.league(e.league) }}</div>
+        </div>
+      </a>
+    }
+  </div>
+</div>

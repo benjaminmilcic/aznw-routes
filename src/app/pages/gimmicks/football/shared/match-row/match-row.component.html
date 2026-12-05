@@ -1,0 +1,98 @@
+<ng-template #statusTpl>
+  @switch (status()) {
+    @case ('live') {
+      <span class="inline-flex items-center gap-1 whitespace-nowrap font-fb-display text-sm font-bold text-fb-live">
+        <span class="fb-live-dot"></span>{{ minute() }}
+      </span>
+    }
+    @case ('finished') {
+      <span class="font-semibold uppercase tracking-wide text-fb-ink/40">{{ 'gimmicks.football.status.ft' | translate }}</span>
+    }
+    @case ('pending') {
+      <span class="font-semibold uppercase tracking-wide text-fb-ink/40" [title]="'gimmicks.football.status.pendingHint' | translate">{{
+        'gimmicks.football.status.ft' | translate
+      }}</span>
+      <span class="block text-[10px] text-fb-warn">{{ 'gimmicks.football.status.provisional' | translate }}</span>
+    }
+    @default {
+      <span class="font-fb-display text-base font-semibold text-fb-ink/80">{{ ko() | fbDate: 'time' }}</span>
+      @if (showDate()) {
+        <span class="block text-[10px] text-fb-ink/40">{{ ko() | fbDate: 'weekdayDayMonth' }}</span>
+      }
+    }
+  }
+  @if (showDate() && status() !== 'scheduled') {
+    <span class="block text-[10px] text-fb-ink/35">{{ ko() | fbDate: 'dmy' }}</span>
+  }
+</ng-template>
+
+<!-- Phone: stacked -->
+<a
+  [routerLink]="[fb, 'match', match().matchID]"
+  class="flex items-center gap-2.5 rounded-xl px-1.5 py-2.5 transition hover:bg-fb-ink/[0.04] sm:hidden" [ngClass]="{ 'bg-red-500/5': status() === 'live' }">
+  <div class="w-12 shrink-0 text-center text-xs leading-tight">
+    <ng-container [ngTemplateOutlet]="statusTpl" />
+    @if (extra(); as e) {
+      <span class="mt-0.5 block text-[10px] text-fb-ink/40">{{ e }}</span>
+    }
+  </div>
+  <div class="min-w-0 flex-1 space-y-1.5 border-l border-fb-ink/[0.06] pl-2.5">
+    @for (side of sides(); track side.key) {
+      <div class="flex items-center gap-2">
+        <app-fb-team-logo [team]="side.team" [size]="20" />
+        <span
+          class="min-w-0 flex-1 truncate text-sm"
+          [class.font-semibold]="winner() === side.no" [ngClass]="{ 'text-fb-ink/55': winner() !== 0 && winner() !== side.no }">{{ side.team.teamName }}</span
+        >
+        @if (sc(); as s) {
+          <span class="w-6 text-right font-fb-display text-lg font-bold tabular-nums" [class.text-fb-live]="status() === 'live'">{{
+            side.no === 1 ? s.home : s.away
+          }}</span>
+        }
+      </div>
+    }
+  </div>
+</a>
+
+<!-- From sm: side by side -->
+<a
+  [routerLink]="[fb, 'match', match().matchID]"
+  class="hidden grid-cols-[4.5rem_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-fb-ink/[0.04] sm:grid" [ngClass]="{ 'bg-red-500/5': status() === 'live' }">
+  <div class="text-center text-xs leading-tight">
+    <ng-container [ngTemplateOutlet]="statusTpl" />
+  </div>
+
+  <div class="flex min-w-0 items-center justify-end gap-2 text-right">
+    <span class="truncate text-[15px]" [class.font-semibold]="winner() === 1" [ngClass]="{ 'text-fb-ink/60': winner() === 2 }">{{
+      match().team1.teamName
+    }}</span>
+    <app-fb-team-logo [team]="match().team1" [size]="26" />
+  </div>
+
+  <div class="flex min-w-[3.75rem] flex-col items-center">
+    @if (sc(); as s) {
+      <span
+        class="rounded-md px-2 py-0.5 font-fb-display text-xl font-bold tabular-nums tracking-wide"
+        [class]="status() === 'live' ? 'bg-red-500 text-white shadow-[0_0_20px_-4px] shadow-red-500' : 'bg-fb-ink/[0.07] text-fb-ink'"
+        >{{ s.home }}<span class="px-0.5 opacity-60">:</span>{{ s.away }}</span
+      >
+      @if (extra(); as e) {
+        <span class="mt-0.5 text-[10px] text-fb-ink/40">{{ e }}</span>
+      }
+    } @else {
+      <span class="rounded-md bg-fb-ink/[0.04] px-2 py-0.5 font-fb-display text-xl font-bold text-fb-ink/25">-:-</span>
+    }
+  </div>
+
+  <div class="flex min-w-0 items-center gap-2">
+    <app-fb-team-logo [team]="match().team2" [size]="26" />
+    <span class="truncate text-[15px]" [class.font-semibold]="winner() === 2" [ngClass]="{ 'text-fb-ink/60': winner() === 1 }">{{
+      match().team2.teamName
+    }}</span>
+  </div>
+</a>
+@if (showLeague() && league(); as l) {
+  <div class="-mt-1.5 pb-1 pl-[4.75rem] text-[10px] uppercase tracking-wider text-fb-ink/30 sm:pl-[6rem]">
+    {{ i18n.league(l) }} · {{ i18n.groupName(match().group.groupName) }}
+  </div>
+}

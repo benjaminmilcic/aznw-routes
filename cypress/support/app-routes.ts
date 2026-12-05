@@ -44,6 +44,7 @@ export const PUBLIC_ROUTES: string[] = [
   '/gimmicks/charts',
   '/gimmicks/weather',
   '/gimmicks/imagegen',
+  '/gimmicks/football',
   '/gimmicks/countries',
   '/gimmicks/recipes/list',
   '/gimmicks/recipes/add',

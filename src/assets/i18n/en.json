@@ -268,6 +268,10 @@
             "text": "your image description is sent to Cloudflare Workers AI (USA)."
           },
           {
+            "label": "Football",
+            "text": "match data from OpenLigaDB (Germany), fetched directly by your browser and cached in the browser. Club crests are loaded from the servers OpenLigaDB points to (e.g. Wikimedia, USA)."
+          },
+          {
             "label": "Online games",
             "text": "game state, chosen name and avatar run through Google's Firebase (Realtime Database and Firestore). For this, Firebase signs you in anonymously."
           },
@@ -331,7 +335,209 @@
       "movies": "Movies",
       "countries": "Countries",
       "imagegen": "AI Images",
+      "football": "Football",
       "orbit": "Orbit"
+    },
+    "football": {
+      "loading": "Loading data …",
+      "error": "The data could not be loaded right now. Trying again shortly.",
+      "noData": "No data",
+      "season": "Season {{season}}",
+      "goal": "Goal!",
+      "door": {
+        "live": "Live scores"
+      },
+      "live": {
+        "badge": "{{n}} live",
+        "home": "Football home",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "tomorrow": "Tomorrow",
+        "title": "Matches & results",
+        "matches": "matches",
+        "updated": "Updated {{time}}",
+        "refresh": "Refresh",
+        "prevDay": "Previous match day",
+        "nextDay": "Next match day",
+        "liveCount": "{{n}} live",
+        "matchCount": "{{n}} matches",
+        "loadingAll": "Loading all competitions …",
+        "noMatches": "There are no matches on this day.",
+        "toNextDay": "Go to the next match day",
+        "info": "Running matches are updated every 30 seconds. The data is maintained by the community of"
+      },
+      "ticker": {
+        "title": "Goal ticker",
+        "empty": "No goals on this day yet.",
+        "penalty": "pen.",
+        "ownGoal": "OG"
+      },
+      "footer": {
+        "data": "Data:",
+        "disclaimer": "no guarantee of accuracy"
+      },
+      "theme": {
+        "label": "Colour scheme",
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "status": {
+        "ft": "FT",
+        "ht": "HT",
+        "et": "ET",
+        "provisional": "provisional",
+        "pendingHint": "The result has not been confirmed yet."
+      },
+      "suffix": {
+        "aet": "a.e.t.",
+        "pen": "on pens"
+      },
+      "form": {
+        "W": "W",
+        "D": "D",
+        "L": "L"
+      },
+      "table": {
+        "team": "Team",
+        "played": "P",
+        "playedLong": "Played",
+        "won": "W",
+        "draw": "D",
+        "lost": "L",
+        "goals": "Goals",
+        "points": "Pts",
+        "form": "Form",
+        "playingNow": "playing now",
+        "mode": {
+          "total": "Overall",
+          "home": "Home",
+          "away": "Away"
+        },
+        "note": "Calculated from all finished matches. Arrows show the change since the previous matchday.",
+        "noteLive": "Live table: running matches are included with their current score."
+      },
+      "zones": {
+        "cl": "Champions League",
+        "el": "Europa League",
+        "eclQuali": "Conference League qualifying",
+        "promotion": "Promotion",
+        "relegation": "Relegation play-off",
+        "relegated": "Relegation",
+        "playoffs": "Play-offs",
+        "eliminated": "Eliminated"
+      },
+      "leagues": {
+        "bl1": "1. Bundesliga",
+        "bl2": "2. Bundesliga",
+        "bl3": "3. Liga",
+        "dfb": "DFB Cup",
+        "ucl": "Champions League",
+        "uel": "Europa League",
+        "uecl": "Conference League",
+        "ffb1": "Women's Bundesliga",
+        "dfbf": "Women's DFB Cup",
+        "supercup": "Super Cup"
+      },
+      "group": {
+        "matchday": "Matchday {{n}}",
+        "round": "Round {{n}}",
+        "r16": "Round of 16",
+        "qf": "Quarter-finals",
+        "sf": "Semi-finals",
+        "final": "Final",
+        "playoffs": "Play-offs",
+        "leg1": "1st leg",
+        "leg2": "2nd leg"
+      },
+      "tabs": {
+        "matchdays": "Matchdays",
+        "matches": "Matches",
+        "table": "Table",
+        "leaguePhase": "League phase",
+        "stats": "Statistics",
+        "teams": "Teams"
+      },
+      "matchday": {
+        "prev": "Previous matchday",
+        "next": "Next matchday",
+        "select": "Choose matchday",
+        "current": "current",
+        "matches": "Matches",
+        "goals": "Goals",
+        "goalsPerMatch": "Goals/match",
+        "liveTable": "Live table",
+        "fullTable": "Full table"
+      },
+      "stats": {
+        "kpi": {
+          "played": "Matches",
+          "goals": "Goals",
+          "goalsPerMatch": "Goals per match",
+          "homeWins": "Home wins",
+          "penaltyGoals": "Penalty goals",
+          "ownGoals": "Own goals",
+          "stoppageGoals": "Goals in stoppage time",
+          "draws": "Draws"
+        },
+        "scorers": "Top scorers",
+        "scorerCount": "{{n}} scorers",
+        "penalties": "{{n}} pen.",
+        "noGoals": "No goals yet.",
+        "more": "Show more",
+        "records": "Team records",
+        "record": {
+          "bestAttack": "Best attack",
+          "bestDefence": "Best defence",
+          "mostConceded": "Most goals conceded",
+          "mostDraws": "Most draws"
+        },
+        "topGames": "Highest-scoring matches"
+      },
+      "match": {
+        "kickoffAt": "Kick-off {{date}}",
+        "halftime": "Half-time {{score}}",
+        "finished": "Full time",
+        "pending": "Result pending",
+        "kickoff": "Kick-off",
+        "viewers": "{{n}} spectators",
+        "lastUpdate": "Last update {{date}}",
+        "timeline": "Goals",
+        "noGoals": "No goals.",
+        "notStarted": "The match has not started yet.",
+        "form": "Form",
+        "h2h": "Head-to-head",
+        "wins": "{{n}} wins {{team}}",
+        "draws": "{{n}} draws",
+        "noH2h": "No previous meetings found.",
+        "inDays": "in {{d}} d {{h}} h",
+        "inHours": "in {{h}} h {{min}} min",
+        "inMinutes": "in {{min}} min",
+        "tag": {
+          "penalty": "Penalty",
+          "ownGoal": "Own goal",
+          "stoppage": "Stoppage time"
+        }
+      },
+      "notFound": {
+        "league": "This competition is not available here.",
+        "match": "This match could not be found.",
+        "team": "This team could not be found."
+      },
+      "team": {
+        "wins": "Wins",
+        "draws": "Draws",
+        "losses": "Losses",
+        "goals": "Goals",
+        "liveNow": "Live now",
+        "nextMatch": "Next match",
+        "results": "Results",
+        "fixtures": "Fixtures",
+        "noResults": "No results yet.",
+        "noFixtures": "No further matches scheduled.",
+        "scorers": "Goalscorers",
+        "noScorers": "No goals yet."
+      }
     },
     "imagegen": {
       "kicker": "AI Image Generator",
@@ -1952,6 +2158,7 @@
       "charts": "Charts built with Chart.js: bars, lines and pies that update live as you change the input fields.",
       "weather": "Weather forecast for any place: temperature, rain and climate charts from OpenMeteo, optionally by geolocation.",
       "imagegen": "Generate images from text descriptions – an AI image generator built on Cloudflare Workers AI.",
+      "football": "Live football: results, tables, top scorers and statistics of the Bundesliga, the DFB Cup and the European competitions – with data from OpenLigaDB.",
       "countries": "World map with country data: capital, population, languages, currencies and flag for every country.",
       "recipesList": "Recipe collection with photos, ingredient lists and automatic translation. Recipes can be printed.",
       "moviesPopular": "Currently popular movies with posters, ratings and plot summaries – data from The Movie Database.",

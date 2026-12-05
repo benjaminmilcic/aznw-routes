@@ -1,0 +1,131 @@
+<section class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-fb-accent">{{ 'gimmicks.football.season' | translate: { season: seasonLabel } }}</p>
+    <h1 class="font-fb-display text-4xl font-bold uppercase leading-none sm:text-5xl">
+      @if (liveCount() > 0) {
+        <span class="text-fb-live">{{ 'gimmicks.football.live.badge' | translate: { n: liveCount() } }}</span> ·
+        {{ 'gimmicks.football.live.matches' | translate }}
+      } @else {
+        {{ 'gimmicks.football.live.title' | translate }}
+      }
+    </h1>
+  </div>
+  <button
+    type="button"
+    (click)="store.refreshActive(true)"
+    class="inline-flex items-center gap-2 rounded-full border border-fb-ink/10 px-4 py-1.5 text-xs text-fb-ink/60 transition hover:border-lime-400/50 hover:text-fb-accent"
+  >
+    <span [class.animate-spin]="store.refreshing()">↻</span>
+    @if (store.lastRefresh(); as t) {
+      {{ 'gimmicks.football.live.updated' | translate: { time: i18n.date(t, 'clock') } }}
+    } @else {
+      {{ 'gimmicks.football.live.refresh' | translate }}
+    }
+  </button>
+</section>
+
+<!-- Day strip: arrows outside the scroll area, so they are always visible -->
+<div class="mb-6 flex items-stretch gap-2">
+  <button type="button" (click)="jump(-1)" class="fb-day-btn shrink-0 px-3 text-lg" [attr.aria-label]="'gimmicks.football.live.prevDay' | translate">‹</button>
+  <nav #dayStrip class="fb-no-scrollbar relative flex min-w-0 items-stretch gap-2 overflow-x-auto scroll-smooth">
+    @for (d of days(); track d.key) {
+      <button
+        type="button"
+        (click)="selected.set(d.key)"
+        class="fb-day-btn min-w-[4.5rem] shrink-0 flex-col py-2"
+        [class.fb-day-btn-active]="d.key === selectedKey()"
+        [class.opacity-40]="!d.count"
+      >
+        <span class="text-[10px] uppercase tracking-wider opacity-70">{{ d.label }}</span>
+        <span class="font-fb-display text-lg font-bold leading-tight">{{ d.ts | fbDate: 'dayMonth' }}</span>
+        <span class="text-[10px]" [class.text-red-600]="d.live" [class.opacity-60]="!d.live">
+          @if (d.live) {
+            ● {{ 'gimmicks.football.live.liveCount' | translate: { n: d.live } }}
+          } @else {
+            {{ 'gimmicks.football.live.matchCount' | translate: { n: d.count } }}
+          }
+        </span>
+      </button>
+    }
+  </nav>
+  <button type="button" (click)="jump(1)" class="fb-day-btn shrink-0 px-3 text-lg" [attr.aria-label]="'gimmicks.football.live.nextDay' | translate">›</button>
+</div>
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="space-y-5">
+    @if (loading() && !blocks().length) {
+      <app-fb-spinner label="gimmicks.football.live.loadingAll" />
+    }
+    @for (b of blocks(); track b.league.slug) {
+      <section class="fb-card overflow-hidden">
+        <header class="flex items-center justify-between gap-2 border-b border-fb-ink/5 px-4 py-2.5">
+          <a [routerLink]="[fb, 'league', b.league.slug]" class="flex items-center gap-2 font-fb-display text-lg font-bold uppercase tracking-wide hover:text-fb-accent">
+            <span [class]="b.league.accent">■</span> {{ i18n.league(b.league) }}
+          </a>
+          <a [routerLink]="[fb, 'league', b.league.slug, 'matchday', b.matches[0].group.groupOrderID]" class="truncate text-xs text-fb-ink/40 hover:text-fb-ink"
+            >{{ b.groupNames }} →</a
+          >
+        </header>
+        <div class="space-y-1 p-1.5">
+          @for (m of b.matches; track m.matchID) {
+            <app-fb-match-row [match]="m" />
+          }
+        </div>
+      </section>
+    } @empty {
+      @if (!loading()) {
+        <div class="fb-card flex flex-col items-center gap-3 px-6 py-14 text-center">
+          <span class="text-4xl">🗓️</span>
+          <p class="text-fb-ink/60">{{ 'gimmicks.football.live.noMatches' | translate }}</p>
+          @if (nextDay(); as n) {
+            <button type="button" (click)="selected.set(n)" class="rounded-full bg-lime-400 px-4 py-1.5 text-sm font-semibold text-black hover:bg-lime-500">
+              {{ 'gimmicks.football.live.toNextDay' | translate }}
+            </button>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Goal ticker -->
+  <aside class="space-y-5">
+    <section class="fb-card">
+      <header class="flex items-center gap-2 border-b border-fb-ink/5 px-4 py-2.5">
+        <span class="fb-live-dot"></span>
+        <h2 class="font-fb-display text-lg font-bold uppercase tracking-wide">{{ 'gimmicks.football.ticker.title' | translate }}</h2>
+      </header>
+      <ol class="max-h-[32rem] divide-y divide-fb-ink/[0.04] overflow-y-auto">
+        @for (t of ticker(); track t.key) {
+          <li>
+            <a [routerLink]="[fb, 'match', t.match.matchID]" class="flex items-center gap-3 px-4 py-2.5 hover:bg-fb-ink/[0.03]">
+              <span class="w-9 shrink-0 text-right font-fb-display text-sm font-bold text-fb-accent">{{ t.minute ?? '–' }}'</span>
+              <app-fb-team-logo [team]="t.team" [size]="20" />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-medium">
+                  {{ t.scorer }}
+                  @if (t.penalty) {
+                    <span class="text-[10px] text-fb-ink/50">({{ 'gimmicks.football.ticker.penalty' | translate }})</span>
+                  }
+                  @if (t.ownGoal) {
+                    <span class="text-[10px] text-fb-neg">({{ 'gimmicks.football.ticker.ownGoal' | translate }})</span>
+                  }
+                </span>
+                <span class="block truncate text-[11px] text-fb-ink/40">{{ t.match.team1.shortName }} – {{ t.match.team2.shortName }}</span>
+              </span>
+              <span class="font-fb-display text-base font-bold tabular-nums">{{ t.home }}:{{ t.away }}</span>
+            </a>
+          </li>
+        } @empty {
+          <li class="px-4 py-8 text-center text-sm text-fb-ink/40">{{ 'gimmicks.football.ticker.empty' | translate }}</li>
+        }
+      </ol>
+    </section>
+
+    <section class="fb-card p-4 text-xs leading-relaxed text-fb-ink/50">
+      <p>
+        {{ 'gimmicks.football.live.info' | translate }}
+        <a href="https://www.openligadb.de" target="_blank" rel="noopener" class="text-fb-accent hover:underline">OpenLigaDB</a>.
+      </p>
+    </section>
+  </aside>
+</div>

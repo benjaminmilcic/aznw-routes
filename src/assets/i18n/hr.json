@@ -270,6 +270,10 @@
             "text": "tvoj opis slike šalje se servisu Cloudflare Workers AI (SAD)."
           },
           {
+            "label": "Nogomet",
+            "text": "podaci o utakmicama iz OpenLigaDB (Njemačka), koje tvoj preglednik dohvaća izravno i sprema u predmemoriju. Grbovi klubova učitavaju se sa servera koje navodi OpenLigaDB (npr. Wikimedia, SAD)."
+          },
+          {
             "label": "Online igre",
             "text": "stanje igre, odabrano ime i avatar idu preko Googleovog Firebasea (Realtime Database i Firestore). Za to te Firebase anonimno prijavljuje."
           },
@@ -333,7 +337,209 @@
       "movies": "Filmovi",
       "countries": "Zemlje",
       "imagegen": "AI Slike",
+      "football": "Nogomet",
       "orbit": "Orbit"
+    },
+    "football": {
+      "loading": "Učitavanje podataka …",
+      "error": "Podaci se trenutno ne mogu učitati. Uskoro novi pokušaj.",
+      "noData": "Nema podataka",
+      "season": "Sezona {{season}}",
+      "goal": "Gol!",
+      "door": {
+        "live": "Rezultati uživo"
+      },
+      "live": {
+        "badge": "{{n}} uživo",
+        "home": "Nogomet – početna",
+        "today": "Danas",
+        "yesterday": "Jučer",
+        "tomorrow": "Sutra",
+        "title": "Utakmice i rezultati",
+        "matches": "utakmice",
+        "updated": "Stanje {{time}}",
+        "refresh": "Osvježi",
+        "prevDay": "Prethodni dan s utakmicama",
+        "nextDay": "Sljedeći dan s utakmicama",
+        "liveCount": "{{n}} uživo",
+        "matchCount": "utakmica: {{n}}",
+        "loadingAll": "Učitavanje svih natjecanja …",
+        "noMatches": "Tog dana nema utakmica.",
+        "toNextDay": "Na sljedeći dan s utakmicama",
+        "info": "Utakmice u tijeku osvježavaju se svakih 30 sekundi. Podatke održava zajednica"
+      },
+      "ticker": {
+        "title": "Golovi uživo",
+        "empty": "Tog dana još nema golova.",
+        "penalty": "jed.",
+        "ownGoal": "AG"
+      },
+      "footer": {
+        "data": "Podaci:",
+        "disclaimer": "bez jamstva za točnost"
+      },
+      "theme": {
+        "label": "Shema boja",
+        "system": "Sustav",
+        "light": "Svijetlo",
+        "dark": "Tamno"
+      },
+      "status": {
+        "ft": "Kraj",
+        "ht": "Pol.",
+        "et": "Prod.",
+        "provisional": "privremeno",
+        "pendingHint": "Rezultat još nije potvrđen."
+      },
+      "suffix": {
+        "aet": "nak. prod.",
+        "pen": "nak. jed."
+      },
+      "form": {
+        "W": "P",
+        "D": "N",
+        "L": "I"
+      },
+      "table": {
+        "team": "Momčad",
+        "played": "UT",
+        "playedLong": "Utakmice",
+        "won": "P",
+        "draw": "N",
+        "lost": "I",
+        "goals": "Golovi",
+        "points": "Bod.",
+        "form": "Forma",
+        "playingNow": "upravo igra",
+        "mode": {
+          "total": "Ukupno",
+          "home": "Kod kuće",
+          "away": "U gostima"
+        },
+        "note": "Izračunato iz svih završenih utakmica. Strelice pokazuju promjenu u odnosu na prethodno kolo.",
+        "noteLive": "Tablica uživo: utakmice u tijeku uračunate su s trenutnim rezultatom."
+      },
+      "zones": {
+        "cl": "Liga prvaka",
+        "el": "Europska liga",
+        "eclQuali": "Kvalifikacije za Konferencijsku ligu",
+        "promotion": "Promocija",
+        "relegation": "Doigravanje za opstanak",
+        "relegated": "Ispadanje",
+        "playoffs": "Doigravanje",
+        "eliminated": "Ispali"
+      },
+      "leagues": {
+        "bl1": "1. Bundesliga",
+        "bl2": "2. Bundesliga",
+        "bl3": "3. liga",
+        "dfb": "DFB kup",
+        "ucl": "Liga prvaka",
+        "uel": "Europska liga",
+        "uecl": "Konferencijska liga",
+        "ffb1": "Ženska Bundesliga",
+        "dfbf": "Ženski DFB kup",
+        "supercup": "Superkup"
+      },
+      "group": {
+        "matchday": "{{n}}. kolo",
+        "round": "{{n}}. krug",
+        "r16": "Osmina finala",
+        "qf": "Četvrtfinale",
+        "sf": "Polufinale",
+        "final": "Finale",
+        "playoffs": "Doigravanje",
+        "leg1": "prva utakmica",
+        "leg2": "uzvrat"
+      },
+      "tabs": {
+        "matchdays": "Kola",
+        "matches": "Utakmice",
+        "table": "Tablica",
+        "leaguePhase": "Ligaška faza",
+        "stats": "Statistika",
+        "teams": "Momčadi"
+      },
+      "matchday": {
+        "prev": "Prethodno kolo",
+        "next": "Sljedeće kolo",
+        "select": "Odaberi kolo",
+        "current": "aktualno",
+        "matches": "Utakmice",
+        "goals": "Golovi",
+        "goalsPerMatch": "Golova/utakmici",
+        "liveTable": "Tablica uživo",
+        "fullTable": "Cijela tablica"
+      },
+      "stats": {
+        "kpi": {
+          "played": "Utakmice",
+          "goals": "Golovi",
+          "goalsPerMatch": "Golova po utakmici",
+          "homeWins": "Domaće pobjede",
+          "penaltyGoals": "Golovi iz jedanaesterca",
+          "ownGoals": "Autogolovi",
+          "stoppageGoals": "Golovi u sudačkoj nadoknadi",
+          "draws": "Neriješeno"
+        },
+        "scorers": "Strijelci",
+        "scorerCount": "strijelaca: {{n}}",
+        "penalties": "{{n}} jed.",
+        "noGoals": "Još nema golova.",
+        "more": "Prikaži više",
+        "records": "Rekordi momčadi",
+        "record": {
+          "bestAttack": "Najbolji napad",
+          "bestDefence": "Najbolja obrana",
+          "mostConceded": "Najviše primljenih golova",
+          "mostDraws": "Najviše remija"
+        },
+        "topGames": "Utakmice s najviše golova"
+      },
+      "match": {
+        "kickoffAt": "Početak {{date}}",
+        "halftime": "Poluvrijeme {{score}}",
+        "finished": "Završeno",
+        "pending": "Rezultat na čekanju",
+        "kickoff": "Početak",
+        "viewers": "gledatelja: {{n}}",
+        "lastUpdate": "Zadnje ažuriranje {{date}}",
+        "timeline": "Golovi",
+        "noGoals": "Nema golova.",
+        "notStarted": "Utakmica još nije počela.",
+        "form": "Forma",
+        "h2h": "Međusobni susreti",
+        "wins": "{{team}}: {{n}} pobjeda",
+        "draws": "neriješeno: {{n}}",
+        "noH2h": "Nisu pronađeni raniji susreti.",
+        "inDays": "za {{d}} d {{h}} h",
+        "inHours": "za {{h}} h {{min}} min",
+        "inMinutes": "za {{min}} min",
+        "tag": {
+          "penalty": "Jedanaesterac",
+          "ownGoal": "Autogol",
+          "stoppage": "Sudačka nadoknada"
+        }
+      },
+      "notFound": {
+        "league": "Ovo natjecanje ovdje ne postoji.",
+        "match": "Utakmica nije pronađena.",
+        "team": "Momčad nije pronađena."
+      },
+      "team": {
+        "wins": "Pobjede",
+        "draws": "Remiji",
+        "losses": "Porazi",
+        "goals": "Golovi",
+        "liveNow": "Upravo uživo",
+        "nextMatch": "Sljedeća utakmica",
+        "results": "Rezultati",
+        "fixtures": "Raspored",
+        "noResults": "Još nema rezultata.",
+        "noFixtures": "Nema daljnjih zakazanih utakmica.",
+        "scorers": "Strijelci",
+        "noScorers": "Još nema golova."
+      }
     },
     "imagegen": {
       "kicker": "AI generator slika",
@@ -1954,6 +2160,7 @@
       "charts": "Grafikoni izrađeni s Chart.js: stupci, linije i krugovi koji se mijenjaju uživo preko polja za unos.",
       "weather": "Vremenska prognoza za bilo koje mjesto: temperatura, kiša i klimatski grafikoni iz OpenMeteo, po želji preko lokacije.",
       "imagegen": "Stvaranje slika iz tekstualnog opisa – generator slika umjetnom inteligencijom na Cloudflare Workers AI.",
+      "football": "Nogomet uživo: rezultati, tablice, strijelci i statistike Bundeslige, DFB kupa i europskih natjecanja – s podacima iz OpenLigaDB.",
       "countries": "Karta svijeta s podacima o državama: glavni grad, broj stanovnika, jezici, valute i zastava.",
       "recipesList": "Zbirka recepata sa slikama, popisom sastojaka i automatskim prijevodom. Recepti se mogu ispisati.",
       "moviesPopular": "Trenutno popularni filmovi s plakatima, ocjenama i opisom radnje – podaci s The Movie Database.",
