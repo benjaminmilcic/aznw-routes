@@ -118,7 +118,10 @@ export class OpenLigaApi {
           this.blockedUntil = Math.max(this.blockedUntil, Date.now() + (retryAfter > 0 ? retryAfter * 1000 : this.penalty));
         }
         const retryable = status === 429 || status === 0 || status >= 500;
-        if (!retryable || attempt >= retries) throw e;
+        // only a throttled API gets the long series (shared pause); server and network
+        // errors give up after two quick retries, so the visitor sees the error soon
+        const limit = status === 429 ? retries : Math.min(retries, 2);
+        if (!retryable || attempt >= limit) throw e;
         if (status !== 429) await sleep(1000 * 2 ** attempt);
       }
     }

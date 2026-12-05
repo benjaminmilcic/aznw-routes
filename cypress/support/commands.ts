@@ -201,6 +201,8 @@ Cypress.Commands.add('stubExternals', () => {
   cy.intercept({ hostname: /openstreetmap\.org$/ }, pixel);
   cy.intercept({ hostname: /maptiler\.com$/ }, pixel);
   cy.intercept({ hostname: 'image.tmdb.org' }, pixel);
+  // club crests of the football gimmick
+  cy.intercept({ hostname: 'upload.wikimedia.org' }, pixel);
 });
 
 /**
@@ -228,4 +230,8 @@ Cypress.Commands.add('stubBackend', () => {
   cy.intercept({ hostname: /wikipedia\.org$/ }, { statusCode: 200, body: {} });
   cy.intercept({ hostname: 'api.open-meteo.com' }, { statusCode: 200, body: {} });
   cy.intercept({ hostname: 'api.worldbank.org' }, { statusCode: 200, body: [] });
+
+  // Football gimmick: match data from OpenLigaDB. The football spec answers with
+  // its own fixture; everywhere else an empty season is enough.
+  cy.intercept({ hostname: 'api.openligadb.de' }, { statusCode: 200, body: [] });
 });

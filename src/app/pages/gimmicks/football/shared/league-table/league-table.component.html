@@ -2,7 +2,7 @@
   <table class="w-full border-separate border-spacing-0 text-sm tabular-nums">
     <thead>
       <tr class="text-left text-[11px] uppercase tracking-wider text-fb-ink/40">
-        <th class="w-10 py-2 pl-3 text-center font-medium">#</th>
+        <th class="w-12 py-2 pl-3 pr-3.5 text-right font-medium">#</th>
         <th class="py-2 font-medium">{{ 'gimmicks.football.table.team' | translate }}</th>
         <th class="px-1.5 py-2 text-center font-medium" [title]="'gimmicks.football.table.playedLong' | translate">
           {{ 'gimmicks.football.table.played' | translate }}
@@ -23,16 +23,19 @@
     <tbody>
       @for (r of rows(); track r.team.teamId) {
         <tr class="group transition hover:bg-fb-ink/[0.04]" [ngClass]="{ 'bg-lime-400/10': r.team.teamId === highlight() }">
-          <td class="relative border-t border-fb-ink/5 py-2 pl-3 text-center">
+          <td class="relative border-t border-fb-ink/5 py-2 pl-3 pr-0.5">
             @if (zoneFor(r.rank); as z) {
               <span class="absolute inset-y-1 left-0 w-1 rounded-r" [class]="z.color" [title]="'gimmicks.football.zones.' + z.label | translate"></span>
             }
-            <span class="font-fb-display text-base font-semibold">{{ r.rank }}</span>
-            @if (r.prevRank != null && r.prevRank !== r.rank) {
-              <span class="absolute right-0 top-1/2 -translate-y-1/2 text-[9px]" [class]="r.prevRank > r.rank ? 'text-fb-pos' : 'text-fb-neg'">
-                {{ r.prevRank > r.rank ? '▲' : '▼' }}
+            <!-- rank and trend arrow in fixed slots, so two-digit ranks never touch the arrow -->
+            <span class="flex items-center justify-end gap-1">
+              <span class="w-5 text-right font-fb-display text-base font-semibold tabular-nums">{{ r.rank }}</span>
+              <span class="w-2 text-[9px] leading-none" [class]="r.prevRank != null && r.prevRank > r.rank ? 'text-fb-pos' : 'text-fb-neg'">
+                @if (r.prevRank != null && r.prevRank !== r.rank) {
+                  {{ r.prevRank > r.rank ? '▲' : '▼' }}
+                }
               </span>
-            }
+            </span>
           </td>
           <td class="border-t border-fb-ink/5 py-2 pl-2">
             <a [routerLink]="[fb, 'team', r.team.teamId]" class="flex min-w-0 items-center gap-2.5 hover:text-fb-accent">

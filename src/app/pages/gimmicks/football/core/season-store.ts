@@ -18,6 +18,7 @@ export interface GoalEvent {
 }
 
 const POLL_LIVE_MS = 30_000;
+const RETRY_FAILED_MS = 30_000;
 const POLL_IDLE_MS = 5 * 60_000;
 
 /**
@@ -83,7 +84,13 @@ export class SeasonStore {
         this.data.update((d) => ({ ...d, [slug]: ms ?? [] }));
         this.errors.update((e) => ({ ...e, [slug]: false }));
       })
-      .catch(() => this.errors.update((e) => ({ ...e, [slug]: true })))
+      .catch(() => {
+        this.errors.update((e) => ({ ...e, [slug]: true }));
+        // try again later – the error message promises it
+        setTimeout(() => {
+          if (!this.destroyed && !this.data()[slug]) this.load(slug);
+        }, RETRY_FAILED_MS);
+      })
       .finally(() => this.inflight.delete(slug));
     this.inflight.set(slug, p);
     return p;

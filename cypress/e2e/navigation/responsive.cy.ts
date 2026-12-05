@@ -12,7 +12,7 @@ const VIEWPORTS: Array<{ name: string; width: number; height: number }> = [
   { name: 'desktop', width: 1440, height: 900 },
 ];
 
-const PAGES = ['/', '/gimmicks', '/gimmicks/charts', '/gimmicks/games/minesweeper'];
+const PAGES = ['/', '/gimmicks', '/gimmicks/charts', '/gimmicks/games/minesweeper', '/gimmicks/football'];
 
 describe('Responsive layout', () => {
   VIEWPORTS.forEach(({ name, width, height }) => {
